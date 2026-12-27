@@ -1,42 +1,41 @@
-# Written by scripts/brew-formula.sh v1.1.0 of https://github.com/guizmaii-opensource/blood-aws
+# Written by scripts/brew-formula.sh v1.2.0 of https://github.com/guizmaii-opensource/blood-aws
 # from the SHA256SUMS of that release. Do not edit it: run the script again.
 class Baws < Formula
   desc "Command-line tool of blood-aws, an AWS SDK for the Blood language"
   homepage "https://guizmaii-opensource.github.io/blood-aws/"
-  version "1.1.0"
+  version "1.2.0"
   license "Apache-2.0"
 
   # The files of a release are the programs themselves, one for each system.
   on_macos do
     on_arm do
-      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v1.1.0/baws-v1.1.0-macos-arm64"
-      sha256 "fe96780f84b9267d8e359bdce08fd355bbdd86c858cfccb04dfb84a9440a20ba"
+      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v1.2.0/baws-v1.2.0-macos-arm64"
+      sha256 "a11554e8148a7dc805411b1bdeaf58a5a070ce110597d8af17729ce76e1baf16"
     end
     # The same file for a Mac with an Intel processor, so that the formula loads there:
-    # `install` says on that Mac that no release carries a baws for it.
+    # `install` says on that Mac that there is no baws for it.
     on_intel do
-      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v1.1.0/baws-v1.1.0-macos-arm64"
-      sha256 "fe96780f84b9267d8e359bdce08fd355bbdd86c858cfccb04dfb84a9440a20ba"
+      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v1.2.0/baws-v1.2.0-macos-arm64"
+      sha256 "a11554e8148a7dc805411b1bdeaf58a5a070ce110597d8af17729ce76e1baf16"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v1.1.0/baws-v1.1.0-linux-x86_64"
-      sha256 "03e9ea0744134f018ff509c0db1a6d28314183ca9084737f7d7e55b4c0a39be1"
+      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v1.2.0/baws-v1.2.0-linux-x86_64"
+      sha256 "d547c8632fd96ff13406dc2b3027b2bd39aece7d16f506184eaf38cd1b44e2cd"
     end
     on_arm do
-      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v1.1.0/baws-v1.1.0-linux-arm64"
-      sha256 "6f2f5f16201d4f7c5c651636c2bc62bb5e92037c097ca8aaecb81386d2aeec2e"
+      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v1.2.0/baws-v1.2.0-linux-arm64"
+      sha256 "864704b3b476f67251d6937a99006fbc1559af7643207d024ddf0de0aa78c6f9"
     end
   end
 
   def install
     if OS.mac? && Hardware::CPU.intel?
       odie <<~EOS
-        No release of blood-aws carries a baws for a Mac with an Intel processor.
-        Build it from source instead, in a clone of v1.1.0 (it needs Blood):
-            blood build baws.main --release -o baws
+        There is no baws for a Mac with an Intel processor:
+        Blood has no toolchain for that system.
       EOS
     end
     # The download is the bare program, under the name it has in the release.
