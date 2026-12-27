@@ -8,10 +8,16 @@ class Baws < Formula
 
   # The files of a release are the programs themselves, one for each system.
   on_macos do
-    # For every Mac, so that the formula loads on one with an Intel processor too:
-    # `install` says there that no release carries a baws for it.
-    url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v1.1.0/baws-v1.1.0-macos-arm64"
-    sha256 "fe96780f84b9267d8e359bdce08fd355bbdd86c858cfccb04dfb84a9440a20ba"
+    on_arm do
+      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v1.1.0/baws-v1.1.0-macos-arm64"
+      sha256 "fe96780f84b9267d8e359bdce08fd355bbdd86c858cfccb04dfb84a9440a20ba"
+    end
+    # The same file for a Mac with an Intel processor, so that the formula loads there:
+    # `install` says on that Mac that no release carries a baws for it.
+    on_intel do
+      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v1.1.0/baws-v1.1.0-macos-arm64"
+      sha256 "fe96780f84b9267d8e359bdce08fd355bbdd86c858cfccb04dfb84a9440a20ba"
+    end
   end
 
   on_linux do
