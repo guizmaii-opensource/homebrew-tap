@@ -1,33 +1,33 @@
-# Written by scripts/brew-formula.sh v2.0.0 of https://github.com/guizmaii-opensource/blood-aws
+# Written by scripts/brew-formula.sh v2.1.0 of https://github.com/guizmaii-opensource/blood-aws
 # from the SHA256SUMS of that release. Do not edit it: run the script again.
 class Baws < Formula
   desc "Command-line tool of blood-aws, an AWS SDK for the Blood language"
   homepage "https://guizmaii-opensource.github.io/blood-aws/"
-  version "2.0.0"
+  version "2.1.0"
   license "Apache-2.0"
 
   # The files of a release are the programs themselves, one for each system.
   on_macos do
     on_arm do
-      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v2.0.0/baws-v2.0.0-macos-arm64"
-      sha256 "7ef1867142ef6456cd4ed9199811fcb80e1df806a89f311f660d36b78c2ce7a4"
+      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v2.1.0/baws-v2.1.0-macos-arm64"
+      sha256 "6506af1bcdf6dda1b62a0916ead3032271d381e0faa08beca503c9741466c6f6"
     end
     # The same file for a Mac with an Intel processor, so that the formula loads there:
     # `install` says on that Mac that there is no baws for it.
     on_intel do
-      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v2.0.0/baws-v2.0.0-macos-arm64"
-      sha256 "7ef1867142ef6456cd4ed9199811fcb80e1df806a89f311f660d36b78c2ce7a4"
+      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v2.1.0/baws-v2.1.0-macos-arm64"
+      sha256 "6506af1bcdf6dda1b62a0916ead3032271d381e0faa08beca503c9741466c6f6"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v2.0.0/baws-v2.0.0-linux-x86_64"
-      sha256 "a8d8ddf97fe45152cb3a565b3d9c65c66d4ab6674fad735d27b7347e8f4251cf"
+      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v2.1.0/baws-v2.1.0-linux-x86_64"
+      sha256 "d4049744bfd3547a657f3fb6fa4a2c5f92cfcfde004f643ae1128e8bb8284c47"
     end
     on_arm do
-      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v2.0.0/baws-v2.0.0-linux-arm64"
-      sha256 "8d20d35888d3bc654c47a5cda218fa7999635ec5045110f53285d476e0dd1029"
+      url "https://github.com/guizmaii-opensource/blood-aws/releases/download/v2.1.0/baws-v2.1.0-linux-arm64"
+      sha256 "9711629399e516b6041d5dae28ee2380813a8955a063ec8ba4cc803744a46056"
     end
   end
 
